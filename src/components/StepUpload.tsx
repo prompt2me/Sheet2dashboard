@@ -17,6 +17,7 @@ import { SAMPLE_DATASETS, SampleDataset } from '../utils/sampleDatasets';
 import { OcrExtractionData } from '../types/dashboard';
 import { AppLanguage, getTranslation } from '../utils/i18n';
 import { compressImageForOcr } from '../utils/imageCompressor';
+import { getApiUrl } from '../utils/apiUrl';
 
 interface StepUploadProps {
   onDataLoaded: (
@@ -86,7 +87,7 @@ export const StepUpload: React.FC<StepUploadProps> = ({ onDataLoaded, onOcrLoade
     try {
       const compressed = await compressImageForOcr(failedImage.base64, 1600, 0.85);
 
-      const res = await fetch('/api/ocr-extract', {
+      const res = await fetch(getApiUrl('/api/ocr-extract'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -146,7 +147,7 @@ export const StepUpload: React.FC<StepUploadProps> = ({ onDataLoaded, onOcrLoade
             name: file.name,
           });
 
-          const res = await fetch('/api/ocr-extract', {
+          const res = await fetch(getApiUrl('/api/ocr-extract'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

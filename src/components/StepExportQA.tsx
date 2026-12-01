@@ -22,6 +22,7 @@ import {
   Sparkles,
   ClipboardList,
 } from 'lucide-react';
+import { downloadBlobFile } from '../utils/downloadHelper';
 
 interface StepExportQAProps {
   spec: DashboardSpec;
@@ -45,15 +46,8 @@ export const StepExportQA: React.FC<StepExportQAProps> = ({
     const blob = new Blob([workbookBuffer.buffer as ArrayBuffer], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
     });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
     const cleanName = filename.replace(/\.[^/.]+$/, '');
-    a.download = `${cleanName}_Dashboard.xlsx`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    downloadBlobFile(blob, `${cleanName}_Dashboard.xlsx`);
     setDownloadTriggered(true);
   };
 
@@ -61,13 +55,7 @@ export const StepExportQA: React.FC<StepExportQAProps> = ({
     const blob = new Blob([JSON.stringify(spec, null, 2)], {
       type: 'application/json',
     });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${spec.title.replace(/\s+/g, '_')}_Spec.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    downloadBlobFile(blob, `${spec.title.replace(/\s+/g, '_')}_Spec.json`);
   };
 
   const handleDownloadReport = () => {
@@ -110,13 +98,7 @@ ${c.traceability
 `;
 
     const blob = new Blob([reportText], { type: 'text/markdown' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${spec.title.replace(/\s+/g, '_')}_Delivery_Report.md`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    downloadBlobFile(blob, `${spec.title.replace(/\s+/g, '_')}_Delivery_Report.md`);
   };
 
   const c = validationReport.contract;

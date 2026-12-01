@@ -22,6 +22,7 @@ import { buildRecommendedSpec } from './utils/recommendationEngine';
 import { generateProductionWorkbook } from './utils/excelGenerator';
 import { runComprehensiveWorkbookValidation } from './utils/qaValidator';
 import { AppLanguage, getTranslation } from './utils/i18n';
+import { downloadBlobFile } from './utils/downloadHelper';
 
 export default function App() {
   const [currentStep, setCurrentStep] = useState<number>(1);
@@ -226,13 +227,7 @@ export default function App() {
   const handleSaveSpec = () => {
     if (!spec) return;
     const blob = new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${filename || 'Dashboard'}_Spec.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    downloadBlobFile(blob, `${filename || 'Dashboard'}_Spec.json`);
   };
 
   const handleLoadSpec = (loadedSpec: DashboardSpec) => {
